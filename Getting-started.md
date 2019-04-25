@@ -6,6 +6,8 @@ Of course, game states and turns are different for different games. Their descri
 
 Now all strategies should be written on Python 3. Here is an example for simple strategy for Tic-Tac-Toe 3x3.
 
+
+`code`
 '''python
 from classes import *
 import random
