@@ -6,8 +6,7 @@ Of course, game states and turns are different for different games. Their descri
 
 Now all strategies should be written on Python 3. Here is an example for simple strategy for Tic-Tac-Toe 3x3.
 
-
-'python'
+```python
 from classes import *
 import random
 
@@ -16,5 +15,6 @@ def Strategy(a: GameState, b: int) -> Turn:
         i, j = random.randint(0, 2), random.randint(0, 2);
         if (a.a[i][j] == '.'):
             return Turn(i, j);
+```
 
-'''
+The strategy should include *classes* file, where is definition of classes of game state and turn. There must be function *Strategy* with given signature, which must return *Turn* class object.
