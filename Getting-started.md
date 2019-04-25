@@ -17,4 +17,6 @@ def Strategy(a: GameState, b: int) -> Turn:
             return Turn(i, j);
 ```
 
-The strategy should include *classes* file, where is definition of classes of game state and turn. There must be function *Strategy* with given signature, which must return *Turn* class object.
+The strategy should include *classes* file, where is definition of classes of game state and turn. There should be function *Strategy* with given signature, which should return *Turn* class object.
+
+This strategy makes random move, but you can create something more clever. HF & GL!
