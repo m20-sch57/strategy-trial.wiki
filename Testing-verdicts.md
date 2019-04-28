@@ -14,3 +14,5 @@ Here is a list of all verdicts, which you can get:
 | OK | Congratulations! The strategy doesn't do any strange stuff. But it doesn't mean that it won the game... |
 
 If the verdict isn't OK, the score is equal to 0.
+
+You can choose some pair of strategies and check results of their game.
