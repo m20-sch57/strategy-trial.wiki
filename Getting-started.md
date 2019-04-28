@@ -21,4 +21,4 @@ The strategy should include *classes* file, where is definition of classes of ga
 
 This strategy makes random move, but you can create something more clever. HF & GL!
 
-See also: [Testing verdicts](https://github.com/m20-sch57/strategy-trial/wiki/Testing-verdicts), [Tournaments](https://github.com/m20-sch57/strategy-trial/wiki/Testing-verdicts).
+See also: [Testing verdicts](https://github.com/m20-sch57/strategy-trial/wiki/Testing-verdicts), [Tournaments](https://github.com/m20-sch57/strategy-trial/wiki/Tournaments).
