@@ -50,6 +50,17 @@ from server.gameStuff import *
 
 The game file must import *classes* module (in order to use GameState and Turn) and *gameStuff* module, where are defined verdict and some other needed classes.
 
+### Full game state
+
+There should be another class, which describes the game state, called *FullGameState*. The difference between *GameState* and *FullGameState* is that *FullGameState* class objects, unlike *GameState* ones, aren't given to strategies and may contain some secret information.
+
+Also, the game file must contain a function, which casts *FullGameState* to *GameState* for a current player.
+
+```python
+def gameStateRep(full: FullGameState, playerId: int) -> GameState
+```
+
+This is a signature of this function. Here and below *playerId* is an integer, which is equal to **0** for the first player and **1** for the second player.
 
 ### Constants
 
