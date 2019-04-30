@@ -204,5 +204,10 @@ def show(self, probId, baseParams):
 
 *baseParams* is dictionary with params, should be given to template renderer.
 
-This function should return rendered Flask template with logs.
+This function should return rendered Flask template with logs. It's recommended to put problem id to parameters in order to find CSS or static object.
 
+Template must extend ```base.html.j2``` template to show site header.
+
+## Deploying problem to server
+
+Pack your game folder to ZIP archive, log in as admin, select *Add problem* page and submit your archive there.  If everything is ok, your game will be added to problemset. Congratulations!
