@@ -157,5 +157,52 @@ This function should show logs to users and will be described later.
 
 In order to change logs during the game you can create additional functions for this.
 
+## Downloads
+
+In *downloads* folder you can store files, which will be open for downloading for all users. It's highly recommended to add there *classes.py* file.
+
 ## Showing logs
+
+Game logs are showed by rendering Jinja 2 template, which is stored in *templates* folder. It could use CSS or any other files, which should be stored in *static* folder.
+
+### Problem saving
+
+Each problem has its unique id. After deploying problem to server its files will be stored in the following directories:
+
+```
+sources/* -> problems/{probId}/*
+downloads/* -> app/downloads/{probId}/*
+templates/* -> app/temlpates/problems/{probId}/*
+static/* -> app/static/problems/{probId}/*
+```
+
+The whole application is made with Flask framework and app is folder, where the application is located. So, path to template is ```problems/{probId}/template-name.html.j2```.
+
+###Game file modification
+
+In order to show logs, game file should import this:
+
+```python
+from app import app
+from flask import render_template
+```
+
+This is an example of *show* function:
+
+```python
+def show(self, probId, baseParams):
+    with app.app_context():
+        logPath = os.path.join('problems', str(probId), 'logs.html.j2')
+        data = render_template(logPath, fieldLog = self.fieldLog,
+            res1 = self.results[0].goodStr(), res2 = self.results[1].goodStr(),
+            strId = str(probId), **baseParams
+        )
+    return data
+```
+
+*probId* is id of problem on the server.
+
+*baseParams* is dictionary with params, should be given to template renderer.
+
+This function should return rendered Flask template with logs.
 
