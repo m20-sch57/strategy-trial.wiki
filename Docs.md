@@ -1,6 +1,6 @@
 Here is a tutorial on games creating. If you just want to make strategies, you can skip this page.
 
-The main task of the game source is generating new game states by applying turns to previous states. In games with incomplete information, the whole game state shouldn't be provided to the strategies, so another function of the game source is representation game state for a certain player. There are also some additional features like logging, providing statements and files for download.
+The main task of the game source is generating new game states by applying turns to previous states. In games with incomplete information, the whole game state shouldn't be provided to the strategies, so another function of the game source should represent the game state for a certain player. There are also some additional features like logging, providing statements and files for download.
 
 The whole folder with the game should look like this:
 
@@ -23,4 +23,29 @@ Let's look at each file in details.
 
 ## Config and statements
 
-File *config.py* should contain settings of the game in JSON format.
+File *config.py* should contain settings of the game in JSON format. Here is an example of it for Tic-Tac-Toe problem.
+
+```JSON
+{
+	"name" : "TicTacToe"
+}
+```
+
+Yes, only one setting - the name of the problem.
+
+*statement* file isn't very complicated too. This is just text file with problem statements, which will be displayed on the problem page.
+
+## Game and classes files
+
+GameState and Turn classes are defined in the *classes.py* file. This file is imported from strategies.
+
+Game functions, which were described above, are defined in *game.py* file. Let's look in more detail on this file.
+
+### Import
+
+```python
+from classes import *
+from server.gameStuff import *
+```
+
+The game file must import *classes* module (in order to use GameState and Turn) and *gameStuff* module, where are defined verdict and some other needed classes.
