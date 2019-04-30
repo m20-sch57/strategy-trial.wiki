@@ -78,7 +78,19 @@ This function should apply *turn* of player *playerId* to *gameState* and save i
 
 There are three possibilities:
 
-* The turn isn't correct. In this case function should return ```python [TurnState.Incorrect]```
+* The turn isn't correct. In this case, the function should return ```[TurnState.Incorrect]```.
+
+* The game ends after this turn. The function should return ```[TurnState.Last, [Result1, Result2]]```, where *Result1* and *Result2* are *Result* class objects from *gameStuff*. It will be described in details later.
+
+* The turn is correct and the game continues. The function should return ```[TurnState.Correct, newGameState, player]```, where *newGameState* is new *FullGameState* and *player* is id of next player, which will make turn.
+
+### Strategy verdict class
+
+*StrategyVerdict* class describes some strategy verdict. List of them can be found [here](https://github.com/m20-sch57/strategy-trial/wiki/Testing-verdicts).
+
+### Result class
+
+
 
 ### Constants
 
