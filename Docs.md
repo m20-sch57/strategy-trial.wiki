@@ -62,6 +62,24 @@ def gameStateRep(full: FullGameState, playerId: int) -> GameState
 
 This is a signature of this function. Here and below *playerId* is an integer, which is equal to **0** for the first player and **1** for the second player.
 
+### Making turns
+
+Here is the signature of a function, which will apply turn to game state:
+
+```python
+def makeTurn(gameState: FullGameState, playerId: int, turn: Turn, logs = None) -> list:
+```
+
+This function should apply *turn* of player *playerId* to *gameState* and save it to *logs*. It should return return list with result of turn. The first value of this list should be *TurnState* class object, which is enum class, defined in *gameStruff*:
+
+```
+[TurnState, ...]
+```
+
+There are three possibilities:
+
+* The turn isn't correct. In this case function should return ```python [TurnState.Incorrect]```
+
 ### Constants
 
 ```python
