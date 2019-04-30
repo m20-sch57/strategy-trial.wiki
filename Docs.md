@@ -54,6 +54,8 @@ The game file must import *classes* module (in order to use GameState and Turn) 
 
 There should be another class, which describes the game state, called *FullGameState*. The difference between *GameState* and *FullGameState* is that *FullGameState* class objects, unlike *GameState* ones, aren't given to strategies and may contain some secret information.
 
+*Full game state* must have empty constructor for game initialization.
+
 Also, the game file must contain a function, which casts *FullGameState* to *GameState* for a current player.
 
 ```python
@@ -70,7 +72,7 @@ Here is the signature of a function, which will apply turn to game state:
 def makeTurn(gameState: FullGameState, playerId: int, turn: Turn, logs = None) -> list:
 ```
 
-This function should apply *turn* of player *playerId* to *gameState* and save it to *logs*. It should return return list with result of turn. The first value of this list should be *TurnState* class object, which is enum class, defined in *gameStruff*:
+This function should apply *turn* of player *playerId* to *gameState* and save it to *logs* (if they aren't **None**). It should return return list with result of turn. The first value of this list should be *TurnState* class object, which is enum class, defined in *gameStruff*:
 
 ```
 [TurnState, ...]
@@ -86,11 +88,40 @@ There are three possibilities:
 
 ### Strategy verdict class
 
-*StrategyVerdict* class describes some strategy verdict. List of them can be found [here](https://github.com/m20-sch57/strategy-trial/wiki/Testing-verdicts).
+*StrategyVerdict* class describes some strategy verdict. List of them can be found [here](https://github.com/m20-sch57/strategy-trial/wiki/Testing-verdicts). It is enum class with such values:
+
+* Ok
+* IncorrectTurn
+* TimeLimitExceeded
+* Failed
+* ImportFail
+* PresentationError
 
 ### Result class
 
+Result class object describes result of strategy in game.
 
+**Attributes**
+
+* verdict (StrategyVerdict) – verdict of the strategy
+
+* score (int) – score of the strategy
+
+**Constructor**
+
+```python
+def __init__(self, Verdict: StrategyVerdict = StrategyVerdict.Ok, Score: int = 0)
+```
+
+It makes attributes of class object equal to given ones.
+
+**Methods**
+
+```python
+def goodStr(self):
+```
+
+Returns string representation in format ```verdict (score)```
 
 ### Constants
 
@@ -107,3 +138,24 @@ There should be defined three constants.
 *TimeLimit* is the maximal time for a strategy per one turn (in seconds).
 
 *TurnLimit* is the maximal number of turns in one game. If this limit is exceeded, the game will end and both players will get verdict *OK* and score **0**. Now it's impossible to change it, so if you want to customize the behavior in this case, you should make turn limit in the GameState class (but this constant must be defined anyway).
+
+### Making logs
+
+There should be defined *Logs* class with empty constructor for empty logs with the following methods:
+
+```python
+def processResults(self, results):
+```
+
+This function runs after game end. *results* is array with two *Result* class objects – results of players. 
+
+```python
+def show(self, probId, baseParams):
+```
+
+This function should show logs to users and will be described later.
+
+In order to change logs during the game you can create additional functions for this.
+
+## Showing logs
+
