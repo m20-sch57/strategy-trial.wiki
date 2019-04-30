@@ -178,7 +178,7 @@ static/* -> app/static/problems/{probId}/*
 
 The whole application is made with Flask framework and app is folder, where the application is located. So, path to template is ```problems/{probId}/template-name.html.j2```.
 
-###Game file modification
+### Game file modification
 
 In order to show logs, game file should import this:
 
