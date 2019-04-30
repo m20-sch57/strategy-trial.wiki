@@ -49,3 +49,20 @@ from server.gameStuff import *
 ```
 
 The game file must import *classes* module (in order to use GameState and Turn) and *gameStuff* module, where are defined verdict and some other needed classes.
+
+
+### Constants
+
+```python
+MaxScore = 100
+TimeLimit = 1
+TurnLimit = 100
+```
+
+There should be defined three constants.
+
+*MaxScore* is the maximal score, which a strategy can get. This score is used for the case when one of the strategies gets an unexpected verdict (not OK). The recommended value is **100**.
+
+*TimeLimit* is the maximal time for a strategy per one turn (in seconds). **1** is a good value for this property.
+
+*TurnLimit* is the maximal number of turns in one game. If this limit is exceeded, the game will end and both players will get verdict *OK* and score **0**. Now it's impossible to change it, so if you want to customize the behavior in this case, you should make turn limit in the GameState class (but this constant must be defined anyway).
