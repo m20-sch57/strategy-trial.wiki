@@ -54,7 +54,7 @@ The game file must import *classes* module (in order to use GameState and Turn) 
 
 There should be another class, which describes the game state, called *FullGameState*. The difference between *GameState* and *FullGameState* is that *FullGameState* class objects, unlike *GameState* ones, aren't given to strategies and may contain some secret information.
 
-*Full game state* must have empty constructor for game initialization.
+*FullGameState* must have empty constructor for game initialization.
 
 Also, the game file must contain a function, which casts *FullGameState* to *GameState* for a current player.
 
