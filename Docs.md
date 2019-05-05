@@ -190,6 +190,8 @@ from flask import render_template
 This is an example of *show* function:
 
 ```python
+import os
+
 def show(self, probId, baseParams):
     with app.app_context():
         logPath = os.path.join('problems', str(probId), 'logs.html.j2')
