@@ -185,13 +185,12 @@ In order to show logs, game file should import this:
 ```python
 from app import app
 from flask import render_template
+import os
 ```
 
 This is an example of *show* function:
 
 ```python
-import os
-
 def show(self, probId, baseParams):
     with app.app_context():
         logPath = os.path.join('problems', str(probId), 'logs.html.j2')
