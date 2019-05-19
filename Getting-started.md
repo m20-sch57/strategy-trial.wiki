@@ -1,4 +1,4 @@
-Okay, you want to realize strategy for some cool game.
+Okay, you want to realize strategy for a cool game.
 
 Let's find out what is a strategy. A strategy is a function, which gets current game state and number of player, for which it needs to play.  This function returns turn, which strategy is going to make.
 
