@@ -44,11 +44,10 @@ Game functions, which were described above, are defined in *game.py* file. Let's
 ### Import
 
 ```python
-from classes import *
 from server.gameStuff import *
 ```
 
-The game file must import *classes* module (in order to use GameState and Turn) and *gameStuff* module, where are defined verdict and some other needed classes.
+The game file must have in it copy of  *classes* module (in order to use GameState and Turn, it's important not to import it) and *gameStuff* module, where are defined verdict and some other needed classes.
 
 ### Full game state
 
