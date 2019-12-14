@@ -49,6 +49,17 @@ from server.gameStuff import *
 
 The game file must have in it copy of  *classes* module (in order to use GameState and Turn, it's important not to import it) and *gameStuff* module, where are defined verdict and some other needed classes.
 
+### GameState
+This is a class which is provided to strategies. This class should have empty constructor and methods:
+```python
+def fromString(self, s: str) -> None:
+
+def toString(self) -> str:
+```
+
+### Turn
+This is a class with is returned by strategy. This class should have empty constructor and also methods *fromString* and *toString*.
+
 ### Full game state
 
 There should be another class, which describes the game state, called *FullGameState*. The difference between *GameState* and *FullGameState* is that *FullGameState* class objects, unlike *GameState* ones, aren't given to strategies and may contain some secret information.
@@ -154,7 +165,7 @@ def show(self, probId, baseParams):
 
 This function should show logs to users and will be described later.
 
-In order to change logs during the game you can create additional functions for this.
+In order to change logs during the game you can create additional functions for this, for example, *update* (see sample).
 
 ## Downloads
 
@@ -211,3 +222,7 @@ Template must extend ```base.html.j2``` template to show site header.
 ## Deploying problem to server
 
 Pack your game folder to ZIP archive, log in as admin, select *Add problem* page and submit your archive there.  If everything is ok, your game will be added to problemset. Congratulations!
+
+## Sample archive
+
+You can download this archive which is the template for your game archive: [sample.zip](http://m20-sch57.site/adanni/sample.zip)
