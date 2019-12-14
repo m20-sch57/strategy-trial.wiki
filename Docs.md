@@ -56,6 +56,7 @@ def fromString(self, s: str) -> None:
 
 def toString(self) -> str:
 ```
+Also, you can add some more methods, for example, the move validation, etc.
 
 ### Turn
 This is a class with is returned by strategy. This class should have empty constructor and also methods *fromString* and *toString*.
