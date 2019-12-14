@@ -9,14 +9,14 @@ Now all strategies should be written on Python 3. Here is an example of a simple
 ```python
 import random
 
-def Strategy(classesModule, gameState: GameState, playerId: int) -> Turn:
+def Strategy(classesModule, gameState, playerId: int) -> Turn:
     while True:
         i, j = random.randint(0, 2), random.randint(0, 2);
         if (gameState.a[i][j] == '.'):
-            classesModule.return Turn(i, j);
+            return classesModule.Turn(i, j);
 ```
 
-The strategy gets *classesModule* module, where is the definition of classes of game state and turn. There should be function *Strategy* with given signature, which should return *classesModule.Turn* class object.
+The strategy gets *classesModule* module, where is the definition of classes of game state and turn. There should be function *Strategy* with given signature, which should return *classesModule.Turn* class object. *gameState* is an object of classesModule.GameState class. *playerId* is an integer --- 0 or 1.
 
 This strategy makes a random move, but you can create something more clever. HF & GL!
 
